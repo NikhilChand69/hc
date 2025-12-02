@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Main result -->
+        <h1>Heart Disease Prediction Result</h1>
+        <p>The prediction for heart disease is: <strong>{{ prediction }}</strong></p>
+
+        <!-- Risk percentage -->
+        <h2>Estimated Heart Attack Risk</h2>
+        <p><strong>{{ risk }}%</strong></p>
+
+        <!-- Precautions -->
+        <h2>Recommended Precautions</h2>
+        {% if precautions and precautions|length > 0 %}
+            <ul>
+                {% for p in precautions %}
+                    <li>{{ p }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No specific precautions suggested based on your current values.</p>
+        {% endif %}
+
+        <!-- Risk vs Parameters table -->
+        <h2>Risk vs Parameters</h2>
+        <table class="params-table">
+            <thead>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for param in parameters %}
+                <tr>
+                    <td>{{ param.name }}</td>
+                    <td>{{ param.value }}</td>
+                    <td>{{ param.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Doctor recommendations -->
+        <h2>Recommended Cardiologists</h2>
+        <div class="doctor-grid">
+            {% for d in doctors %}
+            <div class="doctor-card">
+                <img src="{{ url_for('static', filename='images/' ~ d.image) }}"
+                     alt="{{ d.name }}"
+                     class="doctor-photo">
+
+                <h3>{{ d.name }}</h3>
+
+                <p class="doctor-title">{{ d.title }}</p>
+                <p class="doctor-speciality">{{ d.speciality }}</p>
+
+                <p><strong>Experience:</strong> {{ d.experience }}</p>
+                <p><strong>Gender:</strong> {{ d.gender }}</p>
+
+                <!-- View Profile Link -->
+                <a href="{{ d.profile_url }}" target="_blank" rel="noopener noreferrer" class="view-profile">
+                    View Profile
+                </a>
+
+                <!-- Book Appointment Button -->
+                <a href="{{ d.appointment_url }}" target="_blank" rel="noopener noreferrer" class="book-btn">
+                    Book an Appointment
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <a href="{{ url_for('download_report') }}" class="btn primary-btn">
+                Download PDF Report
+            </a>
+            <a href="{{ url_for('index') }}" class="btn secondary-btn">
+                Go Back to Input Form
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

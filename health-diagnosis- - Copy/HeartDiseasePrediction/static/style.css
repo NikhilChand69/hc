@@ -1,0 +1,231 @@
+/* ----------------- Base styles ----------------- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #0056b3;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 30px;
+    color: #003f87;
+}
+
+/* Form styling */
+form {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="file"],
+textarea {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Buttons */
+button[type="submit"],
+input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Messages */
+.message {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* ----------------- Parameters table ----------------- */
+.params-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.params-table th,
+.params-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.params-table th {
+    background-color: #f5f5f5;
+    text-align: left;
+}
+
+/* ----------------- Doctor Cards ----------------- */
+.doctor-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.doctor-card {
+    flex: 1 1 240px;
+    max-width: 300px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    background-color: #fff;
+    transition: transform 0.2s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-3px);
+}
+
+.doctor-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.doctor-title {
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.doctor-speciality {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Links */
+.view-profile {
+    display: block;
+    margin-top: 8px;
+    text-align: center;
+    font-weight: bold;
+    color: #0056b3;
+}
+
+.view-profile:hover {
+    color: #003f87;
+}
+
+/* Book Button */
+.book-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #0056b3;
+    color: #fff;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.book-btn:hover {
+    background-color: #003f87;
+}
+
+/* ----------------- Page Action Buttons ----------------- */
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-right: 8px;
+    border-radius: 4px;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+}
+
+.primary-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
+}
+
+.secondary-btn {
+    background-color: #e8e8e8;
+    color: #333;
+}
+
+.secondary-btn:hover {
+    background-color: #d5d5d5;
+}
+
+.actions {
+    margin-top: 30px;
+    text-align: center;
+}
